@@ -1,0 +1,6 @@
+requests
+dnspython
+pandas
+openpyxl
+colorama
+urllib3
