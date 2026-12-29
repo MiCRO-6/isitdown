@@ -110,3 +110,38 @@ deactivate
 
 GitHub: https://github.com/MiCRO-6/isitdown
 
+## Changelog
+
+### [v5.4] - 2026-12-29
+
+#### Added
+- Added explicit DNS lookup timeouts for A and NS record queries.
+- Added thread-local HTTP sessions for individual worker threads.
+- Added exception tracking for unexpected worker errors.
+- Added thread-safe handling for scan counters, results, console output, and request delays.
+- Added improved task completion handling using `submit()` and `as_completed()`.
+
+#### Fixed
+- Fixed potential scanning hangs caused by DNS lookup delays.
+- Fixed HTTP requests without sufficiently controlled connection and read timeouts.
+- Fixed shared HTTP session usage across multiple worker threads.
+- Fixed incomplete retrieval and handling of worker exceptions.
+- Fixed potential inconsistencies in concurrent scan result collection.
+
+#### Changed
+- Replaced `ThreadPoolExecutor.map()` with `submit()` and `as_completed()`.
+- Configured DNS timeout to 2 seconds and DNS lifetime to 4 seconds.
+- Set HTTP connection timeout to 5 seconds and read timeout to 8 seconds.
+- Disabled automatic HTTP retries.
+- Maintained the existing v5.3 console output format and final scan summary.
+- Renamed the main Python script from `isitdown-v5.3.py` to `isitdown.py`.
+
+#### Maintained
+- Website availability checking.
+- DNS A record and nameserver lookup.
+- HTTP response checking.
+- Blocked (403), SSL, and other error detection.
+- WordPress theme detection.
+- Colored console output.
+- Excel report generation.
+- Scan-again functionality.
